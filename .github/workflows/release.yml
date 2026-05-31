@@ -31,6 +31,11 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
+      - name: Bundle embedded Copilot CLI
+        env:
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+        run: go tool bundler --platform ${{ matrix.goos }}/${{ matrix.goarch }}
       - name: Build binary
         env:
           GOOS: ${{ matrix.goos }}
