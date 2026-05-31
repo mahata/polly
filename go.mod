@@ -2,7 +2,10 @@ module github.com/mahata/polly
 
 go 1.24
 
-require github.com/github/copilot-sdk/go v1.0.0-beta.9
+require (
+	github.com/github/copilot-sdk/go v1.0.0-beta.10
+	github.com/klauspost/compress v1.18.3
+)
 
 require (
 	github.com/go-logr/logr v1.4.3 // indirect
@@ -14,3 +17,5 @@ require (
 	go.opentelemetry.io/otel/metric v1.35.0 // indirect
 	go.opentelemetry.io/otel/trace v1.35.0 // indirect
 )
+
+tool github.com/github/copilot-sdk/go/cmd/bundler

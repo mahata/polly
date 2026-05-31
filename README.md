@@ -35,22 +35,34 @@ The `.mp3` filename is a sanitized version of the example sentence: whitespace, 
 
 ## Prerequisites
 
-- The [Copilot CLI](https://github.com/features/copilot/cli) must be installed and the `copilot` command must be on your `PATH` (already authenticated via `gh auth login`). The SDK invokes the Copilot CLI at startup.
+- A GitHub Copilot subscription. The bundled Copilot CLI authenticates via your existing `gh auth login` session; no separate `copilot` install is required (the matching CLI binary is embedded in each release).
 - The AWS CLI must be installed and configured with credentials that can access AWS Polly.
 - macOS is required (the clipboard integration uses `pbcopy`).
 
 ## Development
 
+The Copilot CLI binary is embedded at build time via the SDK's bundler. Generate the bundle for your current platform first, then build/test as usual:
+
 ```bash
+go tool bundler        # downloads & embeds the matching Copilot CLI
 go test ./...
 go build .
 ```
 
-You can also run the app directly without building a binary:
+`go tool bundler` writes large `zcopilot_*.zst` and `zcopilot_*.go` files into the project root; they are git-ignored and meant to be regenerated on demand. Re-run it whenever the `github.com/github/copilot-sdk/go` version changes.
+
+To build for another platform, pass `--platform`:
 
 ```bash
+go tool bundler --platform darwin/arm64
+GOOS=darwin GOARCH=arm64 go build .
+```
+
+You can also run the app directly without building a binary (still requires running the bundler once):
+
+```bash
+go tool bundler
 go run . "eager"
-go run . "look forward to"
 ```
 
 ## Running a released binary
